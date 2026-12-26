@@ -776,7 +776,7 @@
           }
         }
       ],
-      "expectedError": "Speech requires X-Stainless"
+      "expectedError": "Automatic speech resubmission blocked"
     },
     {
       "name": "outbound submission with retry marker abc",
@@ -2021,7 +2021,6 @@
         "path": "/api/v1/services/audio/tts/SpeechSynthesizer",
         "stream": true,
         "headers": {
-          "X-Stainless-Retry-Count": "unverified",
           "X-DashScope-SSE": "enable",
           "Accept": "text/event-stream"
         },
@@ -2063,7 +2062,6 @@
         "path": "/api/v1/services/audio/tts/SpeechSynthesizer",
         "stream": true,
         "headers": {
-          "X-Stainless-Retry-Count": "unverified",
           "X-DashScope-SSE": "enable",
           "Accept": "text/event-stream"
         },
@@ -2538,6 +2536,34 @@
         },
         {
           "done": true
+        }
+      ],
+      "expected": {}
+    },
+    {
+      "name": "allow a submission without the optional retry counter",
+      "hook": "signRequest",
+      "args": [
+        {},
+        {
+          "method": "POST",
+          "url": "https://speech.example.com/submit",
+          "headers": {}
+        }
+      ],
+      "expected": {}
+    },
+    {
+      "name": "allow unrelated headers without a retry counter",
+      "hook": "signRequest",
+      "args": [
+        {},
+        {
+          "method": "POST",
+          "url": "https://speech.example.com/submit",
+          "headers": {
+            "X-Client-Tag": "test"
+          }
         }
       ],
       "expected": {}
